@@ -1,8 +1,12 @@
 import Shell from './Shell';
 import SectionHead from './SectionHead';
 import { controls, steps } from '@/data/content';
+import { useInView } from '@/lib/useInView';
 
 export default function HowItPlays() {
+  // The meter fills to its marker once, when it scrolls into view.
+  const { ref, inView } = useInView<HTMLDivElement>(0.6);
+
   return (
     <Shell as="section" id="play" className="pt-section">
       <SectionHead number="01" title="How it plays" />
@@ -25,12 +29,19 @@ export default function HowItPlays() {
           </p>
         </div>
         <div
+          ref={ref}
           className="relative h-2.5 rounded-full bg-paper-deep"
           role="img"
           aria-label="Instability meter from 0 (steady) to 1.0 (collapse)"
         >
-          <div className="absolute inset-y-0 left-0 w-[64%] rounded-full bg-accent" />
-          <div className="absolute -inset-y-1.5 left-[64%] w-0.5 bg-ink" />
+          <div
+            className="absolute inset-y-0 left-0 w-[64%] origin-left rounded-full bg-accent"
+            style={{ transform: inView ? 'scaleX(1)' : 'scaleX(0)', transition: 'transform 1100ms cubic-bezier(0.2, 0.7, 0.1, 1) 150ms' }}
+          />
+          <div
+            className="absolute -inset-y-1.5 left-[64%] w-0.5 bg-ink"
+            style={{ opacity: inView ? 1 : 0, transition: 'opacity 300ms ease-out 1150ms' }}
+          />
         </div>
         <div className="mt-2.5 flex justify-between">
           <span className="text-xs text-ink-muted">0.0 · steady</span>
