@@ -1,31 +1,32 @@
 import type { Config } from 'tailwindcss';
 
-// Shabbir Landing tokens. Only `accent` differs between project sites.
+// Paper & Ink tokens, shared with the portfolio (shabbirjamal.com).
+// The names are kept from the earlier system so components need no renames.
 const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: '#f0ede4', soft: '#f7f5ef', deep: '#e6e2d5' },
-        ink: { DEFAULT: '#14141a', soft: '#2b2b31', muted: '#5c594e', dim: '#6a675d' },
-        line: { DEFAULT: '#cec9b6', soft: '#e2ddca' },
-        signal: '#f7d600',
-        accent: '#1f6a5e', // City Bloxx
+        paper: { DEFAULT: '#ffffff', soft: '#f5f5f5', deep: '#ececec' },
+        ink: { DEFAULT: '#1a1a1a', soft: '#1a1a1a', muted: '#6b6b6b', dim: '#6b6b6b', strong: '#000000' },
+        line: { DEFAULT: '#d4d4d4', soft: '#ececec' },
+        accent: { DEFAULT: '#b3261e', soft: '#fbefee' }, // pen red
       },
       fontFamily: {
-        serif: ['"Fraunces"', 'Georgia', 'ui-serif', 'serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        ui: ['"Inter"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+        serif: ['"Literata"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
-        'display-lg': ['clamp(44px, 6.4vw, 84px)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
-        'display-md': ['clamp(32px, 4.4vw, 56px)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(40px, 6vw, 72px)', { lineHeight: '1.06', letterSpacing: '-0.035em' }],
+        'display-md': ['clamp(28px, 3.5vw, 44px)', { lineHeight: '1.12', letterSpacing: '-0.025em' }],
       },
       maxWidth: { shell: '1180px', reading: '58ch' },
       padding: {
         gutter: 'clamp(20px, 4vw, 40px)',
         section: 'clamp(80px, 10vw, 128px)',
       },
-      boxShadow: { lift: '0 14px 32px rgba(20, 20, 26, 0.10)' },
+      boxShadow: { lift: '0 14px 32px rgba(26, 26, 26, 0.10)' },
       keyframes: {
         swing: { from: { transform: 'rotate(-16deg)' }, to: { transform: 'rotate(16deg)' } },
         sway: { from: { transform: 'rotate(-1.2deg)' }, to: { transform: 'rotate(1.2deg)' } },

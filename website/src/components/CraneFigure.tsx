@@ -25,7 +25,7 @@ export default function CraneFigure() {
         {/* Rope and hanging block */}
         <div className="absolute left-1/2 top-[41px] -ml-[60px] h-[170px] w-[120px] origin-top animate-swing">
           <div className="absolute left-[59px] top-0 h-32 w-0.5 bg-ink" />
-          <div className="absolute left-0 top-32 h-10 w-[120px] border-2 border-ink bg-signal" />
+          <div className="absolute left-0 top-32 h-10 w-[120px] border-2 border-ink bg-accent" />
         </div>
         <span className="lbl absolute left-[calc(50%+18px)] top-[60px] text-ink-muted">θ</span>
 
@@ -34,7 +34,7 @@ export default function CraneFigure() {
           {FLOORS.map((f, i) => (
             <div
               key={i}
-              className={`h-10 w-[120px] border-2 border-ink ${i > 0 ? 'border-t-0' : ''} ${f.accent ? 'bg-accent' : 'bg-paper-soft'}`}
+              className={`h-10 w-[120px] border-2 border-ink ${i > 0 ? 'border-t-0' : ''} ${f.accent ? 'bg-paper-deep' : 'bg-paper'}`}
               style={{ transform: `translateX(${f.shift}px)` }}
             />
           ))}

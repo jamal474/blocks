@@ -5,9 +5,6 @@
 @layer base {
   :root {
     color-scheme: light;
-    --fraunces-body: "opsz" 24, "SOFT" 30;
-    --fraunces-display: "opsz" 144, "SOFT" 20;
-    --fraunces-title: "opsz" 72, "SOFT" 20;
   }
 
   html, body {
@@ -24,8 +21,7 @@
 
   body {
     margin: 0;
-    font-family: theme('fontFamily.serif');
-    font-variation-settings: var(--fraunces-body);
+    font-family: theme('fontFamily.ui');
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -33,7 +29,7 @@
 
   ::selection {
     background: theme('colors.accent');
-    color: theme('colors.paper.soft');
+    color: theme('colors.paper.DEFAULT');
   }
 
   a { color: inherit; text-decoration: none; }
@@ -54,42 +50,42 @@
 }
 
 @layer components {
-  /* ----- The four type roles ----- */
-  .fx-display {
-    font-weight: 400;
-    font-variation-settings: var(--fraunces-display);
-    text-wrap: balance;
-  }
+  /* ----- Type roles (Paper & Ink) -----
+     Display and titles are Inter, upright; paragraphs are Literata;
+     labels are small Inter caps. The *-i names are kept so the markup
+     needs no renames; nothing is set in italic any more. */
+  .fx-display,
   .fx-display-i {
-    font-weight: 400;
-    font-style: italic;
-    font-variation-settings: var(--fraunces-display);
+    font-family: theme('fontFamily.ui');
+    font-weight: 700;
+    font-style: normal;
+    color: theme('colors.ink.strong');
     text-wrap: balance;
   }
   .fx-title-i {
-    font-weight: 400;
-    font-style: italic;
-    font-variation-settings: var(--fraunces-title);
-    line-height: 1.1;
+    font-family: theme('fontFamily.ui');
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   .fx-body {
+    font-family: theme('fontFamily.serif');
     font-size: 1rem;
     line-height: 1.65;
-    font-variation-settings: var(--fraunces-body);
   }
   .lbl {
-    font-family: theme('fontFamily.mono');
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-family: theme('fontFamily.ui');
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  /* ----- Highlighter, behind two or three words per page ----- */
+  /* ----- Emphasis: two or three words per page, semibold black ----- */
   .fx-mark {
-    color: theme('colors.ink.DEFAULT');
-    background-image: linear-gradient(to top, rgba(247, 214, 0, 0.6) 38%, transparent 38%);
-    padding: 0 2px;
+    font-weight: 600;
+    color: theme('colors.ink.strong');
   }
 
   /* ----- Buttons and links ----- */
@@ -98,15 +94,16 @@
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    padding: 0 20px;
-    border: 1px solid theme('colors.ink.DEFAULT');
-    background: theme('colors.ink.DEFAULT');
-    color: theme('colors.paper.soft');
-    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+    padding: 0 18px;
+    border: 1px solid theme('colors.accent.DEFAULT');
+    border-radius: 4px;
+    background: theme('colors.accent.DEFAULT');
+    color: theme('colors.paper.DEFAULT');
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   }
   .btn:hover {
-    background: theme('colors.accent');
-    border-color: theme('colors.accent');
+    background: theme('colors.ink.DEFAULT');
+    border-color: theme('colors.ink.DEFAULT');
     transform: translateY(-1px);
   }
   .btn-line {
@@ -114,23 +111,33 @@
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    padding: 0 20px;
-    border: 1px solid theme('colors.line.DEFAULT');
+    padding: 0 18px;
+    border: 1px solid theme('colors.ink.muted');
+    border-radius: 4px;
     color: theme('colors.ink.DEFAULT');
-    transition: border-color 200ms ease, transform 200ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
   }
   .btn-line:hover {
-    border-color: theme('colors.ink.DEFAULT');
+    border-color: theme('colors.accent.DEFAULT');
+    background: theme('colors.accent.soft');
     transform: translateY(-1px);
   }
   .lnk {
-    border-bottom: 1px solid theme('colors.line.DEFAULT');
+    color: theme('colors.accent.DEFAULT');
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
     padding-bottom: 2px;
-    transition: border-color 200ms ease, color 200ms ease;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #f1d6d6;
+    transition: background-size 250ms cubic-bezier(0.2, 0.7, 0.1, 1);
   }
-  .lnk:hover {
-    border-color: theme('colors.accent');
-    color: theme('colors.accent');
+  .lnk:hover, .lnk:focus-visible {
+    background-size: 100% 2px;
+    text-decoration-color: transparent;
   }
 
   /* ----- Rows nudge, cards rise ----- */
@@ -154,7 +161,7 @@
     background: theme('colors.paper.soft');
     border: 1px solid theme('colors.line.DEFAULT');
     border-bottom-width: 2px;
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   /* ----- Fig. 1 grid paper ----- */
