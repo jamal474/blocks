@@ -4,8 +4,8 @@ The landing page for City Bloxx, served at **https://sabo.sh/blocks/**. It
 describes the game, shows how it plays and how it works, and links each
 platform's download straight to the newest GitHub release.
 
-React 18 + TypeScript, Vite and Tailwind CSS, in the shared Shabbir Landing
-design (accent `#1f6a5e`). The C++ game in the rest of this repository is not
+React 18 + TypeScript, Vite and Tailwind CSS, in the Paper & Ink
+design shared with the portfolio (pen red `#b3261e`). The C++ game in the rest of this repository is not
 built here.
 
 ## Local development
