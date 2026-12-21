@@ -44,7 +44,7 @@ export default function Download({ release, detected }: DownloadProps) {
               <span className="mb-7 mt-2 block flex-1 text-sm leading-normal text-ink-muted">{d.note}</span>
               <span className="flex items-center justify-between border-t border-line-soft pt-3.5">
                 <span className="lbl">Download ↓</span>
-                <span className="lbl text-ink-dim">{d.size ?? '—'}</span>
+                <span className="lbl text-ink-dim">{d.size ?? ''}</span>
               </span>
             </a>
           );

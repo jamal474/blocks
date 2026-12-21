@@ -45,7 +45,7 @@ export default function CraneFigure() {
         <span className="lbl absolute right-5 top-4 text-ink-muted">Crane arm</span>
       </div>
       <figcaption className="mt-3 font-mono text-[11px] tracking-[0.08em] text-ink-dim">
-        Fig. 1 — The crane swings, the tower answers.
+        The crane swings, the tower answers.
       </figcaption>
     </figure>
   );

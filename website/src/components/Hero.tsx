@@ -20,36 +20,35 @@ export default function Hero({ release, detected }: HeroProps) {
           <p className="lbl mb-6 text-accent">Game · Physics · C++20</p>
 
           <h1 className="fx-display text-display-lg text-ink">
-            Stack a tower <span className="fx-display-i text-accent">against its own physics.</span>
+            Stack a tower against its own physics.
           </h1>
 
           <p className="fx-body mt-7 max-w-reading text-lg text-ink-soft">
-            Drop blocks off a swinging crane and build as high as you dare. A clean landing calms
-            the building; every miss makes it sway a little more, until it{' '}
-            <span className="fx-mark">goes over</span>.
+            Drop blocks off a swinging crane. Every miss makes the tower sway a little more, until
+            it <span className="fx-mark">goes over</span>.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={primary?.url ?? '#download'} className="btn lbl">
+            <a href={primary?.url ?? '#download'} className="btn text-sm font-semibold">
               {primary ? `Download for ${primary.label}` : 'Download'}
               <ArrowDown size={14} strokeWidth={2} aria-hidden="true" />
             </a>
-            <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn-line lbl">
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn-line text-sm font-semibold">
               Source on GitHub
             </a>
           </div>
 
-          <p className="lbl mt-5 tracking-[0.08em] text-ink-dim">
+          <p className="mt-5 text-sm text-ink-muted">
             Free · macOS, Windows &amp; Linux · v{release.version}
           </p>
         </div>
 
         <aside className="min-w-0 flex-[1_1_300px]">
-          <p className="lbl mb-3.5 text-ink-dim">At a glance</p>
-          <dl className="border-t border-line">
+          <p className="mb-3.5 text-sm font-semibold text-ink">At a glance</p>
+          <dl className="border-t border-ink">
             {facts(release.version).map(([key, value]) => (
               <div key={key} className="grid grid-cols-[104px_1fr] gap-3 border-b border-line-soft py-[11px]">
-                <dt className="lbl tracking-[0.08em] text-ink-dim">{key}</dt>
+                <dt className="text-sm text-ink-muted">{key}</dt>
                 <dd className="m-0 text-[15px]">{value}</dd>
               </div>
             ))}
