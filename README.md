@@ -25,7 +25,7 @@ The project leverages a robust and lightweight C++ game development ecosystem:
 *   **Build Pipeline**: [CMake 3.28+](https://cmake.org/) — configures the compilation targets and automates binary asset compilation.
 *   **Platform Integration**:
     *   **macOS**: Automatic ad-hoc code-signing post-build to seamlessly bypass Gatekeeper warnings.
-    *   **Windows**: Custom compilation of `.rc` resource scripts to embed application icons generated on the fly from texture resources.
+    *   **Windows**: Custom compilation of `.rc` resource scripts to embed the application icon, generated on the fly from `icons/`.
 
 ---
 

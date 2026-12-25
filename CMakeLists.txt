@@ -85,7 +85,7 @@ if(WIN32)
     execute_process(
         COMMAND "${Python3_EXECUTABLE}"
                 "${CMAKE_SOURCE_DIR}/cmake/gen_ico.py"
-                "${CMAKE_SOURCE_DIR}/textures/background.png"
+                "${CMAKE_SOURCE_DIR}/icons/app-icon-256.png"
                 "${CMAKE_BINARY_DIR}/blocks.ico"
         RESULT_VARIABLE ICO_RESULT
     )
@@ -95,7 +95,7 @@ if(WIN32)
         target_sources(blocks PRIVATE "${CMAKE_BINARY_DIR}/blocks.rc")
         message(STATUS "Windows application icon generated successfully")
     else()
-        message(WARNING "Could not generate Windows icon from background.png")
+        message(WARNING "Could not generate Windows icon from icons/app-icon-256.png")
     endif()
 endif()
 
