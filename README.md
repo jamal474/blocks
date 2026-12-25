@@ -1,3 +1,5 @@
+<img src="website/public/favicon.svg" alt="City Bloxx logo" width="96" height="96">
+
 ## City Bloxx (Physics Tower Builder)
 
 A physics-based 2D tower building game written in modern C++20 using the **SFML** graphics library and **Box2D** physics engine. Challenge your reflexes and timing to stack building blocks as high as you can while fighting swinging pendulum physics, gravity, and structural instability!
